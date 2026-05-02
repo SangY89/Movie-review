@@ -1,0 +1,68 @@
+{% load static %}
+{% load review_extras %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>영화 리뷰 사이트</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="header">
+         <a href="javascript:void(0);" onclick="refreshPage()"><h1>영화 리뷰 사이트</h1></a>
+        <div class="sort-options">
+            <select id="sort-select">
+                <option disabled selected value>선택</option>
+                <option value="rating">별점순</option>
+                <option value="title">제목순</option>
+            </select>
+        </div>
+    </div>
+    <div id="movie-list" class="movie-grid">
+        {% for movie in movies %}
+            <div class="movie-item">
+                <a href="{% url 'movie_detail' movie.id %}">
+                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                    <p>
+                        {% with avg_rating=movie.get_average_rating %}
+                            <span class="star-rating">
+                                ★
+                            </span>
+                            {{ avg_rating|floatformat:2 }}
+                        {% endwith %}
+                    </p>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <script>
+    function refreshPage() {
+        window.location.href = "{% url 'movie_list' %}";
+    }
+    
+    $(document).ready(function() {
+        $('#sort-select').on('change', function() {
+            const sort_by = $(this).val();  
+            $.ajax({
+                url: "{% url 'sorted_movie_list' %}",
+                type: "GET",
+                data: {
+                    'sort_by': sort_by,
+                },
+                success: function(response) {
+                    $('#movie-list').html(response.html);
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error:", status, error);
+                }
+            });
+        });
+        $('a h1').click(function(e) {
+            e.preventDefault();
+            refreshPage();
+        });
+    });
+    </script>
+</body>
+</html>

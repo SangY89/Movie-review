@@ -1,0 +1,16 @@
+{% load review_extras %}
+{% for movie in movies %}
+<div class="movie-item">
+    <a href="{% url 'movie_detail' movie.id %}">
+        <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+        <p>
+            {% with avg_rating=movie.get_average_rating %}
+                <span class="star-rating">
+                    ★
+                </span>
+                {{ avg_rating|floatformat:2 }}
+            {% endwith %}
+        </p>
+    </a>
+</div>
+{% endfor %}

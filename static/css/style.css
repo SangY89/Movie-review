@@ -1,0 +1,243 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header a {
+    text-decoration: none;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+
+.sort-options {
+    display: flex;
+    align-items: center;
+}
+
+.sort-options label {
+    margin-right: 10px;
+}
+
+#sort-select {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* 전체 페이지 스타일 */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+h1, h2 {
+    color: #2c3e50;
+}
+
+/* 영화 목록 페이지 스타일 */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.movie-item {
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.movie-item:hover {
+    transform: translateY(-5px);
+}
+
+.movie-item img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px 5px 0 0;
+    max-height: 300px;
+}
+
+.movie-item a {
+    text-decoration: none;
+    color: #000;
+}
+
+.movie-item p {
+    padding: 10px;
+    margin: 0;
+    text-align: center;
+    font-weight: bold;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 4.5em;  /* 높이 증가 */
+    line-height: 1.5em;
+}
+
+
+/* 영화 상세 페이지 스타일 */
+.movie-detail {
+    display: flex;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.movie-detail img {
+    width: 300px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 5px 0 0 5px;
+}
+
+.movie-info {
+    padding: 20px;
+    flex: 1;
+}
+
+.movie-info h1 {
+    margin-top: 0;
+}
+
+.movie-description p {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+.avg-rating {
+    font-weight: bold;
+}
+
+.avg-rating .emoji {
+    font-size: 50px;
+}
+
+
+/* 리뷰 섹션 스타일 */
+.review {
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.review p {
+    margin: 5px 0;
+}
+
+/* 리뷰 폼 스타일 */
+form {
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 50px;
+}
+
+textarea {
+    width: 98%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    resize: vertical;
+    min-height: 100px;
+    resize: none
+}
+
+
+/* 버튼 공통 스타일 */
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    width: 150px; /* 버튼 너비 고정 */
+    text-align: center;
+    margin-right: 10px; /* 버튼 사이 간격 */
+    margin-top: 10px;
+}
+
+.button:hover {
+    background-color: #2980b9;
+}
+
+/* Submit Review 버튼 스타일 */
+button.button {
+    margin-top: 10px;
+}
+
+/* Back to Movie List 버튼 스타일 */
+.home-button {
+    padding: 8px 5px;
+    width:150px;
+    
+    background-color: #2ecc71; /* 다른 색상으로 구분 */
+}
+
+.home-button:hover {
+    background-color: #27ae60;
+}
+
+/* 별점 표시 스타일 */
+/*
+.star-rating {
+    color: #f39c12;
+    font-size: 0.7em;   크기 조정 
+    white-space: nowrap;
+    display: inline-block;
+    margin-top: 5px;
+}
+밑에 코드는 추가 된거*/ 
+
+.star-rating {
+    display: inline-block;
+    font-size: 1.2rem;
+    position: relative;
+    /*color: #0050FF;*/
+    color: #F34A50;
+}
+
+
+.star-rating .star {
+    display: inline-block;
+    position: relative;
+    width: 1em;
+    /*color: #c5c5c5;*/
+}
+.star-rating .star-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    overflow: hidden;
+    /*color: #ff3d3d;*/
+    color: #DCDFE2;
+}
+
+

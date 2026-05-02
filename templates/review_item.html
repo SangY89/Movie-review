@@ -1,0 +1,7 @@
+{% load review_extras %}
+
+
+<div class="review">
+    <div class="star-rating" data-rating="{{ review.rating }}"></div><span style="font-size:18px"> {{review.rating|floatformat:0 }}</span>
+    <p>{{ review.content }}</p>
+</div>

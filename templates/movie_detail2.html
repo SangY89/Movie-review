@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load review_extras %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> <!-- FontAwesome 추가 -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{% static 'js/star-rating.js' %}"></script> <!-- Add the star-rating script -->
+</head>
+<body>
+    <div class="movie-detail">
+        <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+        <div class="movie-info">
+            <h1>{{ movie.title }}</h1>
+            <p>{{ movie.description | linebreaksbr }}</p>
+            <div id="avg-rating-container">
+                {% if movie.reviews.exists %}
+                    {% with avg_rating=movie.get_average_rating %}
+                        <p class="avg-rating">
+                            {% if avg_rating <= 5 %}
+                                <span class="rating-status negative"><span class="emoji">&#128549;</span> 이 영화는 현재 부정적인 평가를 받고 있습니다.</span>
+                            {% else %}
+                                <span class="rating-status positive"><span class="emoji">&#128516;</span> 이 영화는 현재 긍정적인 평가를 받고 있습니다.</span>
+                            {% endif %}
+                        </p>
+                    {% endwith %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <form id="review-form" method="post">
+        {% csrf_token %}
+        <textarea name="content" required placeholder="감상평을 작성해주세요(별점은 자동 산정됩니다)"></textarea>
+        <button type="submit" class="button">등록</button>
+        <a href="{% url 'movie_list' %}"><div class="button home-button">메인으로</div></a>
+    </form>
+    
+    <div id="reviews-container">
+        {% for review in reviews %}
+            {% include 'review_item.html' with review=review %}
+        {% empty %}
+            <p id="no-reviews-message">아직 작성된 리뷰가 없습니다.</p>
+        {% endfor %}
+    </div>
+    
+    <script>
+    $(document).ready(function() {
+        // 별점 초기화 함수
+        function initializeStarRatings() {
+            document.querySelectorAll('.star-rating').forEach(function(container) {
+                const rating = parseFloat(container.getAttribute('data-rating'));
+                const starsHtml = getStarsHtml(rating);
+                container.innerHTML = starsHtml;
+            });
+        }
+
+        function getStarsHtml(rating) {
+            let starsHtml = '';
+            const fullStars = Math.floor(rating / 2);
+            const hasHalfStar = (rating % 2) !== 0;
+
+            for (let i = 0; i < 5; i++) {
+                if (i < fullStars) {
+                    starsHtml += '<span class="fa fa-star"></span>';
+                } else if (i === fullStars && hasHalfStar) {
+                    starsHtml += '<span class="fa fa-star-half-o"></span>';
+                } else {
+                    starsHtml += '<span class="fa fa-star-o"></span>';
+                }
+            }
+            return starsHtml;
+        }
+
+        // 기존 리뷰의 별점 초기화
+        initializeStarRatings();
+
+        function updateAvgRating() {
+            $.ajax({
+                url: '{% url "movie_detail" movie.id %}', // 현재 영화의 상세 페이지 URL
+                type: 'GET',
+                success: function(response) {
+                    const avgRatingContainer = $(response).find('#avg-rating-container').html();
+                    $('#avg-rating-container').html(avgRatingContainer);
+                    initializeStarRatings();
+                }
+            });
+        }
+
+        $('#review-form').on('submit', function(e) {
+            e.preventDefault();
+            $.ajax({
+                type: 'POST',
+                url: '{% url "movie_detail" movie.id %}',
+                data: $(this).serialize(),
+                headers: {'X-Requested-With': 'XMLHttpRequest'},
+                success: function(response) {
+                    if (response.html) {
+                        $('#reviews-container').prepend(response.html);
+                        $('#review-form')[0].reset();
+                        initializeStarRatings(); // 새 리뷰의 별점 초기화
+                        $('#no-reviews-message').remove(); // "아직 작성된 리뷰가 없습니다." 문구 제거
+                        updateAvgRating(); // 평균 평점 업데이트
+                    } else {
+                        console.error("No HTML in response");
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error:", status, error);
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
+{% endblock %}
